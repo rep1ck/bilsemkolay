@@ -52,10 +52,10 @@
       <div class="info-box">
         <h3>Nasıl çalışır?</h3>
         <ul>
-          <li>Sınıfını seç</li>
-          <li>Ünite (soru tipi) seç</li>
-          <li>Soruları çöz, anında geri bildirim al</li>
-          <li>Veli Modu ile açıklamalı çözümleri gör</li>
+          <li>Sınıfını seç → Ünite çalış veya <strong>Hazır Test</strong> çöz</li>
+          <li>Her ünite için ayrı pratik + açıklamalı çözüm</li>
+          <li>Hazır Testler: 10’ar deneme, karışık soru tipleri</li>
+          <li>Veli Modu ile adım adım açıklamaları gör</li>
         </ul>
       </div>
     </main>
@@ -64,13 +64,20 @@
     <main id="categoryScreen" class="screen">
       <button class="back-btn" onclick="goHome()">← Ana Sayfa</button>
       <h2 id="categoryTitle" class="screen-title">Soru Tipleri</h2>
+      
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="tabUnits" onclick="showUnits()">📚 Üniteler</button>
+        <button class="mode-tab" id="tabTests" onclick="showTests()">📝 Hazır Testler (10 Deneme)</button>
+      </div>
+
       <div id="categoryList" class="category-grid"></div>
+      <div id="testList" class="category-grid hidden"></div>
     </main>
 
     <!-- Quiz Ekranı -->
     <main id="quizScreen" class="screen">
       <div class="quiz-header">
-        <button class="back-btn" onclick="backToCategories()">← Üniteler</button>
+        <button class="back-btn" onclick="backToCategories()">← Geri</button>
         <div class="progress-info">
           <span id="progressText">1 / 10</span>
           <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
@@ -97,7 +104,7 @@
       <div id="resultScreen" class="result-screen hidden">
         <h2>🎉 Tebrikler!</h2>
         <p id="resultScore"></p>
-        <button class="btn-primary" onclick="backToCategories()">Ünitelere Dön</button>
+        <button class="btn-primary" onclick="backToCategories()">Geri Dön</button>
         <button class="btn-secondary" onclick="restartQuiz()">Tekrar Çöz</button>
       </div>
     </main>
