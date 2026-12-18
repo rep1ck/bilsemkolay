@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>BilsemKolay - BİLSEM Soru Bankası</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo" onclick="goHome()">
+        <span class="logo-icon">🧠</span>
+        <span class="logo-text">Bilsem<span>Kolay</span></span>
+      </div>
+      <div class="header-actions">
+        <button id="veliToggle" class="btn-veli" onclick="toggleVeliMode()">
+          <span id="veliIcon">👨‍👩‍👧</span> Veli Modu
+        </button>
+      </div>
+    </header>
+
+    <!-- Ana Ekran -->
+    <main id="homeScreen" class="screen active">
+      <div class="hero">
+        <h1>BİLSEM'e Hazırlan!</h1>
+        <p>1, 2 ve 3. sınıf için eğlenceli ve net sorular.<br>Çocuğun anlayacağı şekilde, velinin destekleyeceği şekilde.</p>
+      </div>
+
+      <div class="class-cards">
+        <div class="class-card" onclick="selectClass(1)">
+          <div class="class-num">1</div>
+          <h2>1. Sınıf</h2>
+          <p>Kolay seviye örüntü, matris ve dikkat soruları</p>
+        </div>
+        <div class="class-card" onclick="selectClass(2)">
+          <div class="class-num">2</div>
+          <h2>2. Sınıf</h2>
+          <p>Orta seviye benzeşim, küp ve şifreleme</p>
+        </div>
+        <div class="class-card" onclick="selectClass(3)">
+          <div class="class-num">3</div>
+          <h2>3. Sınıf</h2>
+          <p>İleri seviye çok adımlı mantık ve uzamsal sorular</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>Nasıl çalışır?</h3>
+        <ul>
+          <li>Sınıfını seç</li>
+          <li>Ünite (soru tipi) seç</li>
+          <li>Soruları çöz, anında geri bildirim al</li>
+          <li>Veli Modu ile açıklamalı çözümleri gör</li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- Kategori Ekranı -->
+    <main id="categoryScreen" class="screen">
+      <button class="back-btn" onclick="goHome()">← Ana Sayfa</button>
+      <h2 id="categoryTitle" class="screen-title">Soru Tipleri</h2>
+      <div id="categoryList" class="category-grid"></div>
+    </main>
+
+    <!-- Quiz Ekranı -->
+    <main id="quizScreen" class="screen">
+      <div class="quiz-header">
+        <button class="back-btn" onclick="backToCategories()">← Üniteler</button>
+        <div class="progress-info">
+          <span id="progressText">1 / 10</span>
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div id="questionType" class="question-type">Örüntü</div>
+        <div id="questionText" class="question-text"></div>
+        <div id="questionVisual" class="question-visual"></div>
+        <div id="optionsContainer" class="options-grid"></div>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box hidden">
+        <div id="feedbackIcon"></div>
+        <div id="feedbackText"></div>
+        <div id="explanationBox" class="explanation hidden">
+          <h4>💡 Açıklama (Veli)</h4>
+          <p id="explanationText"></p>
+        </div>
+        <button class="btn-next" onclick="nextQuestion()">Sonraki Soru →</button>
+      </div>
+
+      <div id="resultScreen" class="result-screen hidden">
+        <h2>🎉 Tebrikler!</h2>
+        <p id="resultScore"></p>
+        <button class="btn-primary" onclick="backToCategories()">Ünitelere Dön</button>
+        <button class="btn-secondary" onclick="restartQuiz()">Tekrar Çöz</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
