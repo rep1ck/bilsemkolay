@@ -1,1 +1,138 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>placeholder - use full file</title></head><body><p>Uploading full version next</p></body></html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#6366f1">
+<title>BilsemKolay - Devasa Soru Bankası</title>
+<style>
+:root{--primary:#6366f1;--pd:#4f46e5;--ok:#22c55e;--err:#ef4444;--bg:#f8fafc;--card:#fff;--t:#1e293b;--tl:#64748b;--sh:0 4px 16px rgba(0,0,0,.08);--r:18px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;line-height:1.45}
+#app{max-width:900px;margin:0 auto;padding:14px;min-height:100vh}
+.header{display:flex;justify-content:space-between;align-items:center;padding:10px 0 18px}
+.logo{font-weight:800;font-size:1.25rem;cursor:pointer}.logo span{color:var(--primary)}
+.btn-veli{background:#fef3c7;border:2px solid #f59e0b;color:#92400e;padding:6px 12px;border-radius:50px;font-weight:700;font-size:.82rem;cursor:pointer}
+.btn-veli.active{background:#f59e0b;color:#fff}
+.screen{display:none}.screen.active{display:block}
+.hero{text-align:center;margin-bottom:20px}.hero h1{font-size:1.55rem;font-weight:800;color:var(--pd);margin-bottom:4px}.hero p{color:var(--tl);font-size:.9rem}
+.class-cards{display:grid;gap:10px;margin-bottom:20px}
+.class-card{background:var(--card);border-radius:var(--r);padding:18px;text-align:center;box-shadow:var(--sh);cursor:pointer;border:3px solid transparent}
+.class-card:active{border-color:var(--primary)}
+.class-num{width:46px;height:46px;background:linear-gradient(135deg,var(--primary),#818cf8);color:#fff;font-size:1.3rem;font-weight:800;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
+.class-card h2{font-size:1.15rem}.class-card p{color:var(--tl);font-size:.82rem}
+.info-box{background:#eef2ff;border-radius:var(--r);padding:14px;border-left:5px solid var(--primary)}.info-box h3{color:var(--pd);margin-bottom:4px;font-size:.95rem}.info-box ul{padding-left:16px;color:var(--tl);font-size:.85rem}
+.screen-title{font-size:1.2rem;font-weight:800;margin:6px 0 10px;text-align:center}
+.mode-tabs{display:flex;gap:6px;margin-bottom:14px;justify-content:center;flex-wrap:wrap}
+.mode-tab{background:#e2e8f0;border:none;padding:8px 12px;border-radius:50px;font-weight:700;font-size:.82rem;cursor:pointer}.mode-tab.active{background:var(--primary);color:#fff}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.category-grid.hidden{display:none}
+.category-card{background:var(--card);border-radius:12px;padding:14px 6px;text-align:center;box-shadow:var(--sh);cursor:pointer;border:2px solid transparent}
+.category-card:active{border-color:var(--primary)}.category-card.test-card{border-left:4px solid #f59e0b}
+.category-icon{font-size:1.5rem;margin-bottom:3px}.category-card h3{font-size:.85rem}.category-card p{font-size:.72rem;color:var(--tl)}
+.back-btn{background:none;border:none;color:var(--primary);font-weight:700;font-size:.9rem;cursor:pointer;padding:4px 0;margin-bottom:4px}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.progress-info{flex:1;max-width:160px;text-align:right}.progress-info span{font-weight:700;font-size:.78rem;color:var(--tl)}
+.progress-bar{height:6px;background:#e2e8f0;border-radius:8px;margin-top:3px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),#818cf8);width:0%;transition:width .3s}
+.question-card{background:var(--card);border-radius:var(--r);padding:16px 12px;box-shadow:var(--sh);margin-bottom:10px}
+.question-type{display:inline-block;background:#e0e7ff;color:var(--pd);font-weight:700;font-size:.72rem;padding:2px 8px;border-radius:50px;margin-bottom:6px}
+.question-text{font-size:1.05rem;font-weight:700;margin-bottom:10px;text-align:center}
+.question-visual{display:flex;justify-content:center;align-items:center;min-height:80px;margin-bottom:12px;background:#f8fafc;border-radius:10px;padding:8px;overflow-x:auto}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option-btn{background:#f1f5f9;border:3px solid transparent;border-radius:10px;padding:10px 6px;cursor:pointer;font-size:.9rem;font-weight:700;display:flex;align-items:center;justify-content:center;min-height:56px}
+.option-btn.correct{background:#dcfce7;border-color:var(--ok);color:#166534}.option-btn.wrong{background:#fee2e2;border-color:var(--err);color:#991b1b}.option-btn:disabled{cursor:default}
+.feedback-box{background:var(--card);border-radius:var(--r);padding:14px;text-align:center;box-shadow:var(--sh)}.feedback-box.hidden{display:none}
+#feedbackIcon{font-size:2rem}#feedbackText{font-size:1.05rem;font-weight:800;margin:4px 0}
+.explanation{background:#fffbeb;border-radius:8px;padding:10px;text-align:left;margin:8px 0;border-left:4px solid #f59e0b}.explanation.hidden{display:none}.explanation h4{color:#92400e;font-size:.85rem;margin-bottom:2px}
+.btn-next,.btn-primary,.btn-secondary{background:var(--primary);color:#fff;border:none;padding:9px 18px;border-radius:50px;font-weight:700;font-size:.88rem;cursor:pointer;margin:4px}
+.btn-secondary{background:#e2e8f0;color:var(--t)}
+.result-screen{text-align:center;padding:22px 12px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}.result-screen.hidden{display:none}.result-screen h2{font-size:1.4rem;margin-bottom:6px}.result-screen p{font-size:1rem;margin-bottom:14px;color:var(--tl)}
+</style>
+<script src="https://cdn.jsdelivr.net/gh/rep1ck/bilsemkolay@main/questions.js?v=3"></script>
+</head>
+<body>
+<div id="app">
+<header class="header">
+<div class="logo" onclick="goHome()">🧠 Bilsem<span>Kolay</span></div>
+<button id="veliToggle" class="btn-veli" onclick="toggleVeliMode()">👨‍👩‍👧 Veli</button>
+</header>
+<main id="homeScreen" class="screen active">
+<div class="hero"><h1>BİLSEM'e Hazırlan!</h1><p>Soru bankası · sesli anlatım · 1-2-3. sınıf</p></div>
+<div class="class-cards">
+<div class="class-card" onclick="selectClass(1)"><div class="class-num">1</div><h2>1. Sınıf</h2><p>Kolay seviye</p></div>
+<div class="class-card" onclick="selectClass(2)"><div class="class-num">2</div><h2>2. Sınıf</h2><p>Orta seviye</p></div>
+<div class="class-card" onclick="selectClass(3)"><div class="class-num">3</div><h2>3. Sınıf</h2><p>İleri seviye</p></div>
+</div>
+<div class="info-box"><h3>Nasıl çalışır?</h3><ul><li>Ünite seç → önce kısa konu anlatımı</li><li>Yanlışta ses + sesli açıklama</li><li>Veli Modu ile tüm çözümler</li></ul></div>
+</main>
+<main id="categoryScreen" class="screen">
+<button class="back-btn" onclick="goHome()">← Ana Sayfa</button>
+<h2 id="categoryTitle" class="screen-title">Soru Tipleri</h2>
+<div class="mode-tabs">
+<button class="mode-tab active" id="tabUnits" onclick="showUnits()">📚 Üniteler</button>
+<button class="mode-tab" id="tabTests" onclick="showTests()">📝 10 Deneme</button>
+</div>
+<div id="categoryList" class="category-grid"></div>
+<div id="testList" class="category-grid hidden"></div>
+</main>
+<main id="quizScreen" class="screen">
+<div class="quiz-header">
+<button class="back-btn" onclick="backToCategories()">← Geri</button>
+<div class="progress-info"><span id="progressText">1/10</span><div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div></div>
+</div>
+<div class="question-card">
+<div id="questionType" class="question-type">Örüntü</div>
+<div id="questionText" class="question-text"></div>
+<div id="questionVisual" class="question-visual"></div>
+<div id="optionsContainer" class="options-grid"></div>
+</div>
+<div id="feedbackBox" class="feedback-box hidden">
+<div id="feedbackIcon"></div><div id="feedbackText"></div>
+<div id="explanationBox" class="explanation hidden"><h4>💡 Açıklama</h4><p id="explanationText"></p>
+<button type="button" onclick="speak(document.getElementById('explanationText').innerText)" style="margin-top:8px;background:#e0e7ff;color:#4338ca;border:none;padding:6px 12px;border-radius:50px;font-weight:700;font-size:.8rem">🔊 Tekrar Dinle</button></div>
+<button class="btn-next" onclick="nextQuestion()">Sonraki →</button>
+</div>
+<div id="resultScreen" class="result-screen hidden">
+<h2>🎉 Tebrikler!</h2><p id="resultScore"></p>
+<button class="btn-primary" onclick="backToCategories()">Geri</button>
+<button class="btn-secondary" onclick="restartQuiz()">Tekrar</button>
+</div>
+</main>
+</div>
+<script>
+const TOPIC={oruntu:{title:"Örüntü Nedir?",text:"Şekiller veya sayılar belli bir kurala göre sıralanır. Ne değişiyor, ne aynı kalıyor diye sor. Grupları parmakla say."},matris:{title:"Matris Nasıl Çözülür?",text:"Önce her satıra bak. Sonra her sütuna bak. Renk, şekil veya sayı kuralını bul. Tek bir kural genellikle yeter."},benzesim:{title:"Benzeşim Nedir?",text:"İlk çift arasındaki ilişkiyi bul. Aynı ilişkiyi ikinciye uygula."},golge:{title:"Gölge Soruları",text:"Sadece dış hat önemlidir. Renk ve iç detay yoktur. Şeklin gölgede nasıl görüneceğini düşün."},difolan:{title:"Farklı Olanı Bul",text:"Hepsine bak. Ortak özelliği bul. Ortak özelliği taşımayan tek olanı seç."},sifre:{title:"Şifreleme",text:"Her sembolün yerine sayıyı yaz. Soldan sağa oku."},kup:{title:"Küp Sayma",text:"Katman katman say: alt, orta, üst. Gizli küp olabilir."},bellek:{title:"Bellek",text:"Şekilleri sırayla ezberle. Renk, şekil ve sıraya dikkat et."}};
+function playTone(freq,dur,type){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();const g=ctx.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.value=0.12;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);o.stop(ctx.currentTime+dur)}catch(e){}}
+function playCorrect(){playTone(880,0.12);setTimeout(()=>playTone(1175,0.18),100)}
+function playWrong(){playTone(200,0.22,'square')}
+function speak(text){try{if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.rate=0.9;window.speechSynthesis.speak(u)}catch(e){}}
+function showTopic(key){const t=TOPIC[key];if(!t)return startQuiz(key);const box=document.createElement('div');box.id='topicOverlay';box.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px';box.innerHTML=`<div style="background:#fff;border-radius:18px;padding:20px 16px;max-width:360px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.2)"><h3 style="color:#4f46e5;margin-bottom:8px;font-size:1.1rem">📖 ${t.title}</h3><p style="color:#334155;font-size:.92rem;line-height:1.5;margin-bottom:14px">${t.text}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="speak(TOPIC['${key}'].text)" style="background:#e0e7ff;color:#4338ca;border:none;padding:10px 14px;border-radius:50px;font-weight:700;font-size:.85rem">🔊 Dinle</button><button onclick="closeTopic();startQuiz('${key}')" style="background:#6366f1;color:#fff;border:none;padding:10px 16px;border-radius:50px;font-weight:700;font-size:.85rem;flex:1">Sorulara Başla →</button></div></div>`;document.body.appendChild(box)}
+function closeTopic(){const b=document.getElementById('topicOverlay');if(b)b.remove();try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
+const CATEGORIES={oruntu:{name:"Örüntü",icon:"🔄",desc:"Sıradaki"},matris:{name:"Matris",icon:"🧩",desc:"Kuralı bul"},benzesim:{name:"Benzeşim",icon:"🔗",desc:"İlişki"},golge:{name:"Gölge",icon:"🌑",desc:"Siluet"},difolan:{name:"Farklı Olan",icon:"🔍",desc:"Farklı"},sifre:{name:"Şifreleme",icon:"🔐",desc:"Kod"},kup:{name:"Küp",icon:"🧊",desc:"3D"},bellek:{name:"Bellek",icon:"👁️",desc:"Dikkat"}};
+function getCategoriesForClass(c){return Object.keys(QUESTIONS[c]||{})}
+let currentClass=null,currentCategory=null,currentQuestions=[],currentIndex=0,score=0,veliMode=false,answered=false,isTestMode=false,currentTestNum=null;
+function goHome(){showScreen('homeScreen');currentClass=null;isTestMode=false;closeTopic()}
+function selectClass(n){currentClass=n;document.getElementById('categoryTitle').textContent=n+'. Sınıf';showUnits();renderCategories();renderTests();showScreen('categoryScreen')}
+function backToCategories(){showScreen('categoryScreen');document.getElementById('resultScreen').classList.add('hidden');document.getElementById('feedbackBox').classList.add('hidden');document.querySelector('.question-card').style.display='block';isTestMode=false;try{speechSynthesis.cancel()}catch(e){}}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function showUnits(){document.getElementById('tabUnits').classList.add('active');document.getElementById('tabTests').classList.remove('active');document.getElementById('categoryList').classList.remove('hidden');document.getElementById('testList').classList.add('hidden')}
+function showTests(){document.getElementById('tabTests').classList.add('active');document.getElementById('tabUnits').classList.remove('active');document.getElementById('categoryList').classList.add('hidden');document.getElementById('testList').classList.remove('hidden')}
+function renderCategories(){const list=document.getElementById('categoryList');list.innerHTML='';getCategoriesForClass(currentClass).forEach(key=>{const cat=CATEGORIES[key],count=(QUESTIONS[currentClass][key]||[]).length;const card=document.createElement('div');card.className='category-card';card.onclick=()=>showTopic(key);card.innerHTML=`<div class="category-icon">${cat.icon}</div><h3>${cat.name}</h3><p>${cat.desc}</p><p style="margin-top:3px;font-weight:700;color:var(--primary)">${count} soru</p>`;list.appendChild(card)})}
+function renderTests(){const list=document.getElementById('testList');list.innerHTML='';for(let i=1;i<=10;i++){const card=document.createElement('div');card.className='category-card test-card';card.onclick=()=>startTest(i);card.innerHTML=`<div class="category-icon">📝</div><h3>Deneme ${i}</h3><p>Karışık</p><p style="margin-top:3px;font-weight:700;color:#d97706">15 soru</p>`;list.appendChild(card)}}
+function startTest(n){isTestMode=true;currentTestNum=n;currentCategory='test';const all=[];getCategoriesForClass(currentClass).forEach(k=>{(QUESTIONS[currentClass][k]||[]).forEach(q=>all.push({...q,_cat:k}))});shuffleArray(all);const offset=((n-1)*5)%Math.max(1,all.length-15);currentQuestions=all.slice(offset,offset+15);if(currentQuestions.length<15)currentQuestions=currentQuestions.concat(all.slice(0,15-currentQuestions.length));currentIndex=0;score=0;answered=false;document.getElementById('resultScreen').classList.add('hidden');document.getElementById('feedbackBox').classList.add('hidden');document.querySelector('.question-card').style.display='block';showScreen('quizScreen');renderQuestion()}
+function startQuiz(key){isTestMode=false;currentCategory=key;currentQuestions=[...(QUESTIONS[currentClass][key]||[])];shuffleArray(currentQuestions);currentIndex=0;score=0;answered=false;document.getElementById('resultScreen').classList.add('hidden');document.getElementById('feedbackBox').classList.add('hidden');document.querySelector('.question-card').style.display='block';showScreen('quizScreen');renderQuestion()}
+function renderQuestion(){if(currentIndex>=currentQuestions.length){showResult();return}const q=currentQuestions[currentIndex];answered=false;const typeName=isTestMode?(CATEGORIES[q._cat]?CATEGORIES[q._cat].name:'Karışık'):CATEGORIES[currentCategory].name;document.getElementById('questionType').textContent=typeName;document.getElementById('questionText').textContent=q.text;document.getElementById('questionVisual').innerHTML=q.visual||'';const oc=document.getElementById('optionsContainer');oc.innerHTML='';q.options.forEach((opt,i)=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerHTML=opt;btn.onclick=()=>selectOption(i);oc.appendChild(btn)});const total=currentQuestions.length;document.getElementById('progressText').textContent=`${currentIndex+1}/${total}`;document.getElementById('progressFill').style.width=`${(currentIndex/total)*100}%`;document.getElementById('feedbackBox').classList.add('hidden');try{speechSynthesis.cancel()}catch(e){}}
+function selectOption(idx){if(answered)return;answered=true;const q=currentQuestions[currentIndex];document.querySelectorAll('.option-btn').forEach((btn,i)=>{btn.disabled=true;if(i===q.correct)btn.classList.add('correct');else if(i===idx)btn.classList.add('wrong')});const ok=idx===q.correct;if(ok){score++;playCorrect()}else{playWrong()}
+document.getElementById('feedbackIcon').textContent=ok?'✅':'❌';
+document.getElementById('feedbackText').textContent=ok?'Harika! Doğru!':'Bu sefer olmadı.';
+document.getElementById('feedbackText').style.color=ok?'#22c55e':'#ef4444';
+const expText=q.explanation+(q.tip?'. İpucu: '+q.tip:'');
+if(veliMode||!ok){document.getElementById('explanationText').innerHTML=`<strong>Çözüm:</strong> ${q.explanation}<br><br><strong>İpucu:</strong> ${q.tip||''}`;document.getElementById('explanationBox').classList.remove('hidden');if(!ok)speak(expText)}
+else document.getElementById('explanationBox').classList.add('hidden');
+document.getElementById('feedbackBox').classList.remove('hidden');
+document.getElementById('progressFill').style.width=`${((currentIndex+1)/currentQuestions.length)*100}%`}
+function nextQuestion(){try{speechSynthesis.cancel()}catch(e){}currentIndex++;renderQuestion()}
+function showResult(){document.querySelector('.question-card').style.display='none';document.getElementById('feedbackBox').classList.add('hidden');document.getElementById('resultScreen').classList.remove('hidden');const total=currentQuestions.length,pct=Math.round((score/total)*100);let msg=`${total} sorudan ${score} doğru! (%${pct}) 🌟`;if(isTestMode)msg=`Deneme ${currentTestNum} bitti!<br>${msg}`;document.getElementById('resultScore').innerHTML=msg;if(pct>=70)playCorrect()}
+function restartQuiz(){if(isTestMode)startTest(currentTestNum);else startQuiz(currentCategory)}
+function toggleVeliMode(){veliMode=!veliMode;const btn=document.getElementById('veliToggle');if(veliMode){btn.classList.add('active');btn.innerHTML='👨‍👩‍👧 Açık'}else{btn.classList.remove('active');btn.innerHTML='👨‍👩‍👧 Veli'}}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+</script>
+</body>
+</html>
